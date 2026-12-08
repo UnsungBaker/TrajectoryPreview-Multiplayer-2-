@@ -1,0 +1,44 @@
+
+name: Build Trajectory Preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run tests
+        run: bash scripts/run_tests.sh
+
+      - name: Set up xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+
+      - name: Set up Android NDK
+        id: ndk
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r28c
+
+      - name: Build LeviPack
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+        run: |
+          xmake f -y -p android -a arm64-v8a -m release --ndk="$ANDROID_NDK_HOME"
+          xmake -y
+
+      - name: Upload LeviPack
+        uses: actions/upload-artifact@v4
+        with:
+          name: TrajectoryPreview-Multiplayer-1.6.0
+          path: build/android/arm64-v8a/release/TrajectoryPreview.levipack
+          if-no-files-found: error
