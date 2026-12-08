@@ -1,0 +1,9 @@
+.xmake/
+build/
+*.o
+*.so
+*.levipack
+*.zip
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "trajectorypreview",
+  "version": "1.6.0",
+  "minecraft_versions": [
+    "1.26.60.X"
+  ],
+  "info": {
+    "name": "Trajectory Preview",
+    "author": "VENOM P2 GM",
+    "description": "Standalone 3D projectile trajectory preview for Minecraft Bedrock singleplayer and multiplayer worlds.",
+    "icon": "assets/icon.png",
+    "tags": [
+      "Visual"
+    ]
+  },
+  "release_assets": {
+    "include": [
+      "*.levipack",
+      "*.so"
+    ],
+    "labels": {
+      "TrajectoryPreview.levipack": "LeviPack",
+      "libTrajectoryPreview.so": "Native library"
+    }
+  }
+}
